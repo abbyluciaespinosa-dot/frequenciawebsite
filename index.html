@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Frequencia — Música electrónica underground en Perú</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{--n:#39ff14;--bg:#080808;--bg2:#0e0e0e;--w:#f0f0f0;--g:#555;--g2:#333;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--w);font-family:'Space Grotesk',sans-serif;overflow-x:hidden;line-height:1;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;justify-content:space-between;align-items:center;padding:1.1rem 2.5rem;border-bottom:1px solid #161616;background:rgba(8,8,8,0.95);backdrop-filter:blur(8px);}
+.logo-nav{font-size:.78rem;font-weight:800;letter-spacing:.25em;text-transform:uppercase;color:var(--w);}
+.nav-links{display:flex;gap:2.5rem;list-style:none;}
+.nav-links a{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--g);text-decoration:none;transition:color .2s;}
+.nav-links a:hover{color:var(--w);}
+.nav-btn{font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;background:var(--n);color:#000;font-weight:800;padding:.55rem 1.3rem;border-radius:2px;text-decoration:none;transition:opacity .2s;}
+.nav-btn:hover{opacity:.85;}
+
+/* HERO */
+#top{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 2.5rem 4rem;position:relative;overflow:hidden;border-bottom:1px solid #161616;}
+.hero-badge{position:absolute;top:6.5rem;left:2.5rem;display:flex;gap:2rem;}
+.hb{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--g);}
+.hb span{color:var(--n);margin-right:.4rem;}
+.hero-title{font-size:clamp(4rem,12vw,10rem);font-weight:900;line-height:.9;letter-spacing:-.04em;text-transform:uppercase;margin-bottom:2rem;}
+.hero-title em{color:var(--n);font-style:normal;}
+.hero-sub{max-width:520px;color:var(--g);font-size:.95rem;line-height:1.7;margin-bottom:3rem;border-left:2px solid var(--n);padding-left:1.2rem;}
+.hero-pills{display:flex;gap:.8rem;flex-wrap:wrap;margin-bottom:2rem;}
+.pill{font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;border:1px solid #222;border-radius:2px;padding:.4rem .9rem;color:var(--g);}
+.pill.active{border-color:rgba(57,255,20,.4);color:var(--n);}
+
+/* TICKER */
+.ticker-wrap{background:var(--n);overflow:hidden;white-space:nowrap;padding:.45rem 0;}
+.ticker-inner{display:inline-block;animation:tick 28s linear infinite;}
+.ticker-inner span{font-size:.7rem;font-weight:900;letter-spacing:.2em;text-transform:uppercase;color:#000;margin:0 1.5rem;}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* SECTIONS SHARED */
+section{padding:6rem 2.5rem;border-bottom:1px solid #161616;}
+.sec-num{font-size:.65rem;letter-spacing:.25em;color:var(--g);text-transform:uppercase;margin-bottom:1.5rem;display:flex;align-items:center;gap:.8rem;}
+.sec-num::after{content:'';flex:1;height:1px;background:#1e1e1e;}
+.sec-heading{font-size:clamp(2.2rem,6vw,5rem);font-weight:900;letter-spacing:-.03em;text-transform:uppercase;line-height:.95;margin-bottom:2rem;}
+.sec-heading em{color:var(--n);font-style:normal;}
+
+/* MANIFIESTO */
+#manifiesto .mf-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;}
+#manifiesto .mf-text{color:var(--g);font-size:1rem;line-height:1.8;}
+#manifiesto .mf-text p{margin-bottom:1.2rem;}
+#manifiesto .mf-text strong{color:var(--w);font-weight:600;}
+.mf-quote{font-size:1.5rem;font-weight:800;letter-spacing:-.02em;line-height:1.3;color:var(--w);border-left:3px solid var(--n);padding-left:1.5rem;}
+.mf-quote em{color:var(--n);font-style:normal;}
+
+/* ESCENA */
+#escena .es-intro{color:var(--g);font-size:1rem;line-height:1.7;max-width:600px;margin-bottom:3.5rem;}
+.es-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#161616;border:1px solid #161616;}
+.es-card{background:var(--bg);padding:2rem 1.5rem;transition:background .2s;}
+.es-card:hover{background:var(--bg2);}
+.es-card .cn{font-size:.65rem;letter-spacing:.2em;color:var(--g);text-transform:uppercase;margin-bottom:1rem;}
+.es-card h3{font-size:1.3rem;font-weight:800;letter-spacing:-.02em;text-transform:uppercase;margin-bottom:.8rem;}
+.es-card p{font-size:.82rem;color:var(--g);line-height:1.6;}
+
+/* FRECUENCIAS */
+#frecuencias{padding:4rem 2.5rem;}
+.freq-list{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2rem;}
+.freq-tag{font-size:clamp(1.2rem,3vw,2rem);font-weight:900;letter-spacing:-.02em;text-transform:uppercase;color:#1c1c1c;cursor:default;transition:color .25s;padding:.2rem 0;}
+.freq-tag:hover,.freq-tag.on{color:var(--n);}
+.freq-sep{font-size:1rem;color:#222;align-self:center;}
+
+/* PUBLICA */
+#publica .pub-wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:5rem;align-items:start;}
+#publica .pub-left p{color:var(--g);font-size:.95rem;line-height:1.7;margin-bottom:1.5rem;}
+.form-field{margin-bottom:1rem;}
+.form-field label{display:block;font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--g);margin-bottom:.5rem;}
+.form-field input{width:100%;background:transparent;border:none;border-bottom:1px solid #222;padding:.7rem 0;color:var(--w);font-size:.95rem;outline:none;transition:border-color .2s;font-family:inherit;}
+.form-field input:focus{border-color:var(--n);}
+.form-field input::placeholder{color:#333;}
+.form-field input[type=date]::-webkit-calendar-picker-indicator{filter:invert(.3);}
+.send-btn{display:flex;align-items:center;gap:.8rem;margin-top:2rem;background:none;border:none;cursor:pointer;font-family:inherit;padding:0;}
+.send-btn span{font-size:1rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--w);transition:color .2s;}
+.send-btn .arr{font-size:1.5rem;color:var(--n);transition:transform .2s;}
+.send-btn:hover span{color:var(--n);}
+.send-btn:hover .arr{transform:translateX(6px);}
+.send-btn:disabled span{opacity:.5;cursor:not-allowed;}
+.form-msg{font-size:.8rem;margin-top:1rem;}
+.form-msg.ok{color:var(--n);}
+.form-msg.err{color:#ff5555;}
+
+/* CONTACTO */
+#contacto .ct-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:3rem;}
+.ct-block .ct-label{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--g);margin-bottom:.8rem;}
+.ct-block .ct-val{font-size:.95rem;font-weight:600;color:var(--w);}
+.ct-block .ct-val a{color:var(--n);text-decoration:none;}
+.ct-block .ct-val a:hover{text-decoration:underline;}
+
+/* FOOTER */
+footer{padding:4rem 2.5rem 3rem;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:3rem;}
+.ft-brand .ft-logo{font-size:1.1rem;font-weight:900;letter-spacing:.15em;text-transform:uppercase;margin-bottom:.8rem;}
+.ft-brand p{font-size:.78rem;color:var(--g);line-height:1.6;max-width:240px;}
+.ft-col h4{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--g);margin-bottom:1rem;}
+.ft-col ul{list-style:none;}
+.ft-col ul li{margin-bottom:.5rem;}
+.ft-col ul a{font-size:.82rem;color:#444;text-decoration:none;transition:color .2s;}
+.ft-col ul a:hover{color:var(--n);}
+.ft-bottom{border-top:1px solid #161616;padding:1.5rem 2.5rem;display:flex;justify-content:space-between;align-items:center;}
+.ft-bottom p{font-size:.7rem;color:#333;}
+
+@media(max-width:768px){
+  nav .nav-links{display:none;}
+  .hero-title{font-size:clamp(3rem,14vw,6rem);}
+  #manifiesto .mf-grid,.pub-wrap,footer{grid-template-columns:1fr;}
+  .es-grid{grid-template-columns:1fr 1fr;}
+  #contacto .ct-grid{grid-template-columns:1fr;}
+  .ft-bottom{flex-direction:column;gap:.5rem;text-align:center;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo-nav">Frequencia.pe</div>
+  <ul class="nav-links">
+    <li><a href="#manifiesto">Manifiesto</a></li>
+    <li><a href="#escena">Escena</a></li>
+    <li><a href="#publica">Publica</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <a href="#publica" class="nav-btn">Publicar evento</a>
+</nav>
+
+<!-- HERO -->
+<section id="top">
+  <div class="hero-badge">
+    <div class="hb"><span>●</span>Lima · Perú</div>
+    <div class="hb"><span>●</span>24/7</div>
+  </div>
+  <h1 class="hero-title">FREQUENCIA<em>.</em></h1>
+  <p class="hero-sub">El punto de conexión para la música electrónica en Perú.<br>Donde el sonido, la energía y la comunidad se encuentran.</p>
+  <div class="hero-pills">
+    <div class="pill active">Escena Underground</div>
+    <div class="pill active">Sonido Real</div>
+    <div class="pill">Sin Pausa</div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-inner">
+    <span>TECHNO</span><span>✦</span><span>HARD</span><span>✦</span><span>HOUSE</span><span>✦</span><span>TRANCE</span><span>✦</span><span>INDUSTRIAL</span><span>✦</span><span>RAW</span><span>✦</span><span>UNDERGROUND</span><span>✦</span>
+    <span>TECHNO</span><span>✦</span><span>HARD</span><span>✦</span><span>HOUSE</span><span>✦</span><span>TRANCE</span><span>✦</span><span>INDUSTRIAL</span><span>✦</span><span>RAW</span><span>✦</span><span>UNDERGROUND</span><span>✦</span>
+    <span>TECHNO</span><span>✦</span><span>HARD</span><span>✦</span><span>HOUSE</span><span>✦</span><span>TRANCE</span><span>✦</span><span>INDUSTRIAL</span><span>✦</span><span>RAW</span><span>✦</span><span>UNDERGROUND</span><span>✦</span>
+  </div>
+</div>
+
+<!-- MANIFIESTO -->
+<section id="manifiesto">
+  <div class="sec-num">01 &nbsp; Manifiesto</div>
+  <div class="mf-grid">
+    <div>
+      <h2 class="sec-heading">SONIDO<br><em>REAL.</em></h2>
+      <div class="mf-text">
+        <p>Apoyamos el sonido real: <strong>techno, hard, house</strong> y todo lo que sucede fuera del mainstream.</p>
+        <p>Connectamos la escena a través de eventos, DJs, colectivos y experiencias que definen el sonido underground.</p>
+        <p><strong>La escena no para.<br>Nosotros tampoco.</strong></p>
+      </div>
+    </div>
+    <div class="mf-quote">
+      Frequencia nace como un punto de conexión para la música electrónica en <em>Perú.</em>
+    </div>
+  </div>
+</section>
+
+<!-- ESCENA -->
+<section id="escena">
+  <div class="sec-num">02 &nbsp; La Escena</div>
+  <h2 class="sec-heading">LO QUE<br><em>MOVEMOS.</em></h2>
+  <p class="es-intro">Desde la escena más pequeña hasta las fiestas consolidadas — visibilizamos todo lo que está pasando dentro de la música electrónica peruana.</p>
+  <div class="es-grid">
+    <div class="es-card"><div class="cn">01</div><h3>Eventos</h3><p>Raves, parties y noches que mueven la ciudad.</p></div>
+    <div class="es-card"><div class="cn">02</div><h3>DJs</h3><p>Selectores y productores que sostienen la escena.</p></div>
+    <div class="es-card"><div class="cn">03</div><h3>Colectivos</h3><p>Crews y agrupaciones construyendo comunidad.</p></div>
+    <div class="es-card"><div class="cn">04</div><h3>Experiencias</h3><p>Showcases, sesiones y formatos fuera del molde.</p></div>
+  </div>
+</section>
+
+<!-- FRECUENCIAS -->
+<section id="frecuencias">
+  <div class="sec-num">03 &nbsp; Frecuencias</div>
+  <div class="freq-list">
+    <span class="freq-tag on">TECHNO</span><span class="freq-sep">/</span>
+    <span class="freq-tag">HARD</span><span class="freq-sep">/</span>
+    <span class="freq-tag">HOUSE</span><span class="freq-sep">/</span>
+    <span class="freq-tag">INDUSTRIAL</span><span class="freq-sep">/</span>
+    <span class="freq-tag">TRANCE</span><span class="freq-sep">/</span>
+    <span class="freq-tag">RAW</span><span class="freq-sep">/</span>
+    <span class="freq-tag">DARK</span>
+  </div>
+</section>
+
+<!-- PUBLICA -->
+<section id="publica">
+  <div class="sec-num">04 &nbsp; Publica con nosotros</div>
+  <div class="pub-wrap">
+    <div class="pub-left">
+      <h2 class="sec-heading">¿ORGANIZAS<br><em>UN EVENTO?</em></h2>
+      <p>Si estás organizando un evento de música electrónica en Perú, puedes publicarlo con nosotros. Lo hacemos visible para la escena.</p>
+    </div>
+    <div>
+      <div class="form-field"><label>Nombre completo</label><input type="text" id="f-nombre" placeholder="Tu nombre"/></div>
+      <div class="form-field"><label>Nombre del evento</label><input type="text" id="f-evento" placeholder="Nombre del evento"/></div>
+      <div class="form-field"><label>Fecha</label><input type="date" id="f-fecha"/></div>
+      <div class="form-field"><label>Correo o Instagram para contacto</label><input type="text" id="f-contacto" placeholder="tu@correo.com o @tuinstagram"/></div>
+      <button class="send-btn" id="send-btn" onclick="enviar()">
+        <span>Enviar al underground</span>
+        <span class="arr">→</span>
+      </button>
+      <div class="form-msg" id="form-msg"></div>
+      <div id="success-box" style="display:none;margin-top:2rem;border-left:3px solid var(--n);padding:1.2rem 1.5rem;">
+        <p style="font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--n);margin-bottom:.5rem;">Solicitud enviada</p>
+        <p style="font-size:1.05rem;font-weight:700;line-height:1.5;color:var(--w);">Gracias por querer ser parte de <em style="color:var(--n);font-style:normal;">frequencia.pe</em>.<br>Pronto nos pondremos en contacto contigo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <div class="sec-num">05 &nbsp; Contacto</div>
+  <h2 class="sec-heading">ENCUENTRA<br><em>LA FRECUENCIA.</em></h2>
+  <div class="ct-grid">
+    <div class="ct-block">
+      <div class="ct-label">Instagram</div>
+      <div class="ct-val"><a href="https://instagram.com/frequencia.pe" target="_blank">@frequencia.pe</a></div>
+    </div>
+    <div class="ct-block">
+      <div class="ct-label">Teléfono / WhatsApp</div>
+      <div class="ct-val">
+        <a href="tel:+51967306530">+51 967 306 530</a><br>
+        <a href="tel:+51914795953">+51 914 795 953</a>
+      </div>
+    </div>
+    <div class="ct-block">
+      <div class="ct-label">Ubicación</div>
+      <div class="ct-val">Lima, Perú 🇵🇪</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-brand">
+    <div class="ft-logo">FREQUENCIA</div>
+    <p>Punto de conexión para la música electrónica underground en Perú.</p>
+  </div>
+  <div class="ft-col">
+    <h4>Sitio</h4>
+    <ul>
+      <li><a href="#manifiesto">Manifiesto</a></li>
+      <li><a href="#escena">Escena</a></li>
+      <li><a href="#publica">Publica</a></li>
+    </ul>
+  </div>
+  <div class="ft-col">
+    <h4>Sonido</h4>
+    <ul>
+      <li><a href="#frecuencias">Techno</a></li>
+      <li><a href="#frecuencias">Hard</a></li>
+      <li><a href="#frecuencias">House</a></li>
+    </ul>
+  </div>
+  <div class="ft-col">
+    <h4>Síguenos</h4>
+    <ul>
+      <li><a href="https://instagram.com/frequencia.pe" target="_blank">Instagram</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="ft-bottom">
+  <p>© 2026 Frequencia · Lima, Perú</p>
+  <p>Transmisión continua</p>
+</div>
+
+<script>
+const tags=document.querySelectorAll('.freq-tag');
+tags.forEach(t=>t.addEventListener('click',()=>{tags.forEach(x=>x.classList.remove('on'));t.classList.add('on');}));
+
+async function enviar(){
+  const nombre=document.getElementById('f-nombre').value.trim();
+  const evento=document.getElementById('f-evento').value.trim();
+  const fecha=document.getElementById('f-fecha').value;
+  const contacto=document.getElementById('f-contacto').value.trim();
+  const btn=document.getElementById('send-btn');
+  const msg=document.getElementById('form-msg');
+  if(!nombre||!evento||!fecha||!contacto){msg.className='form-msg err';msg.textContent='Completa todos los campos.';return;}
+  btn.disabled=true;
+  btn.querySelector('span').textContent='Enviando...';
+  msg.textContent='';
+  try{
+    const r=await fetch('https://formsubmit.co/ajax/abbylucia.espinosa@gmail.com',{
+      method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({_subject:'Nuevo evento — Frequencia',
+        'Nombre completo':nombre,'Nombre del evento':evento,'Fecha':fecha,'Contacto':contacto})
+    });
+    const d=await r.json();
+    if(d.success==='true'||d.success===true){
+      ['f-nombre','f-evento','f-fecha','f-contacto'].forEach(i=>document.getElementById(i).value='');
+      btn.style.display='none';
+      document.getElementById('success-box').style.display='block';
+    } else throw new Error();
+  }catch(e){
+    msg.className='form-msg err';msg.textContent='Error al enviar. Escríbenos directamente por Instagram.';
+    btn.disabled=false;btn.querySelector('span').textContent='Enviar al underground';
+  }
+}
+</script>
+</body>
+</html>
