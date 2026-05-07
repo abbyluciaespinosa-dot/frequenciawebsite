@@ -283,7 +283,10 @@ footer{padding:4rem 2.5rem 3rem;display:grid;grid-template-columns:1.5fr 1fr 1fr
   <p>Transmisión continua</p>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script>
+emailjs.init('GdW1qKZaYNY_UO8u8');
+
 const tags=document.querySelectorAll('.freq-tag');
 tags.forEach(t=>t.addEventListener('click',()=>{tags.forEach(x=>x.classList.remove('on'));t.classList.add('on');}));
 
@@ -299,17 +302,15 @@ async function enviar(){
   btn.querySelector('span').textContent='Enviando...';
   msg.textContent='';
   try{
-    const r=await fetch('https://formsubmit.co/ajax/abbylucia.espinosa@gmail.com',{
-      method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
-      body:JSON.stringify({_subject:'Nuevo evento — Frequencia',
-        'Nombre completo':nombre,'Nombre del evento':evento,'Fecha':fecha,'Contacto':contacto})
+    await emailjs.send('service_lqwgpup','template_37l1z3u',{
+      nombre:nombre,
+      evento:evento,
+      fecha:fecha,
+      contacto:contacto
     });
-    const d=await r.json();
-    if(d.success==='true'||d.success===true){
-      ['f-nombre','f-evento','f-fecha','f-contacto'].forEach(i=>document.getElementById(i).value='');
-      btn.style.display='none';
-      document.getElementById('success-box').style.display='block';
-    } else throw new Error();
+    ['f-nombre','f-evento','f-fecha','f-contacto'].forEach(i=>document.getElementById(i).value='');
+    btn.style.display='none';
+    document.getElementById('success-box').style.display='block';
   }catch(e){
     msg.className='form-msg err';msg.textContent='Error al enviar. Escríbenos directamente por Instagram.';
     btn.disabled=false;btn.querySelector('span').textContent='Enviar al underground';
